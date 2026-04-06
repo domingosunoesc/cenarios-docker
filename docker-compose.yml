@@ -1,0 +1,28 @@
+services:
+  # Serviço 1
+  app:
+    build: .
+    container_name: festbite-app
+    # ports: 
+      # - 3000:3000
+    volumes:
+      - .:/app
+    networks:
+      - festbite-network
+
+  # Serviço 2
+  nginx:
+    image: nginx:alpine
+    ports:
+      - 80:80
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app
+    networks:
+      - festbite-network
+
+    
+networks:
+  festbite-network:
+    driver: bridge
